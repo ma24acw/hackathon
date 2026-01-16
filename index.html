@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <h1>
+        <title>Nexus Control Plane</title>
+    </h1>
+    
+    <link rel="stylesheet" href="main.css">
+    
+</head>
+<body>
+    
+    <script src="main.js"></script>
+    <a  class="skip-link">Skip to Content</a>
+    <div id="app-root">
+    <aside>
+        <div class="brand">NEXUS_CONTROL</div>
+        <div style="padding: 1rem 2rem;">
+        
+            <label for="f">
+                Search clusters...
+                <input type="text" id="f" placeholder="Search clusters...">
+            </label>
+            
+        
+        </div>
+        <div class="nav-links">
+            <div class="nav-link active" >
+                <a onclick="route('dash', event)">Dashboard</a>
+                
+            </div>
+            <div class="nav-link" >
+                <a onclick="route('nodes', event)">Clusters
+                </div>
+            <div class="nav-link" >
+                <a onclick="route('audit', event)">
+                    Audit Logs
+                </a></div>
+        </div>
+        <div style="padding: 2rem;">
+            
+            <button class="btn" style="background: #1e293b; width: 40px; height: 40px; color:white;" >
+                
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"></path>
+                </svg>
+                <a onclick="location.reload()">Refresh</a>
+            </button>
+        </div>
+        <div id="phantom-trigger"data-alpha="X23" data-beta="YZ" data-gamma="42" style="opacity:0;width:5px;height:5px;position:absolute;" >
+            <a onclick="revealPhantom()">
+
+            </a>
+        </div>
+    </aside>
+    <main id="viewport"></main>
+
+    <div id="modal-deploy" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-trigger" >
+                <a onclick="closeAll()">x</a></span>
+            <div id="p-step-1" class="step-panel active">
+                <label for="data-center">
+                    <h2>Provision New Cluster</h2>
+                
+                </label>
+                    <div class="form-group">
+                    
+                        <select id="data-center">
+                        
+                            <option value="" >-- Choose Data Center --</option>
+                            <option>US-EAST-1</option>
+                        
+                        </select>
+                    </div>
+               
+                
+                <img src="https://placehold.co/400x100/e2e8f0/475569?text=Visual+Load+Balance+Map" alt="Visual Load Balance Map">
+                <div class="btn btn-primary"  style="margin-top:10px;">
+                    <a onclick="showStep('p', 2)"></a>
+                    Next Phase
+                </div>
+            </div>
+            <div id="p-step-2" class="step-panel">
+                <h2>Resource Mapping</h2>
+                <div class="form-group">
+                    <label for="Shard">
+                            Shard
+                            <input type="text"  id="Shard" placeholder="Shard ID">
+                    </label>
+                    
+                </div>
+                <button class="btn btn-primary" >
+                    <a onclick="finish('Deployment')">
+                        Execute
+                    </a></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-access" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-trigger" >
+                <a onclick="closeAll()">x</a></span>
+            <h2>Identity Access Request</h2>
+            <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                <label for="roots">
+                <input type="checkbox" id="roots">
+                <span>Elevated Root Access</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label for="f-id">User ID
+                <input type="text" id="f-id" value="Admin_99">
+                </label>
+            </div>
+            <div class="form-group">
+                <label for="f-ids">Token
+                <input type="text" id="f-ids">
+                </label>
+            </div>
+            <button class="btn btn-primary" >
+                <a onclick="finish('Request')">Submit</a></button>
+        </div>
+    </div>
+
+    <div id="modal-export" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-trigger" >
+                <a onclick="closeAll()">x</a></span>
+            <h2>System Snapshot</h2>
+            <a href="javascript:void(0)" onclick="openEgg()">System Snapshot details</a>
+            <div style="height: 8px; background: #f1f5f9; border-radius: 4px; margin: 2rem 0;">
+                <div style="width: 75%; height: 100%; background: var(--nexus-blue);"></div>
+            </div>
+            <p style="color: var(--status-active); font-weight: bold; text-align: center;">Cluster Connection Nominal</p>
+            <button class="btn btn-primary" style="width:100%" >
+                <a onclick="finish('Export')">Download</a></button>
+        </div>
+    </div>
+
+    <div id="phantom-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-trigger" >
+                <a onclick="closeAll()">x</a></span>
+            <h2>Transmission Received</h2>
+            <p>Unexpected anomaly detected. Enjoy this:</p>
+            <a href="https://youtu.be/btPJPFnesV4?si=ei5KahPv9EPxbZNj" target="_blank">Watch the video</a>
+        </div>
+    </div>
+
+    <div id="modal-service" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-trigger" >
+            <a onclick="closeAll()">x</a></span>
+        <h2>Create Service Account</h2>
+
+        <div id="sa-step-1" class="step-panel active">
+            <label for="sa-name">
+            <input type="text" id="sa-name" placeholder="Service account name">
+            Service account name
+            </label>
+            <label for="sa-owner">
+            <input type="text" id="sa-owner" placeholder="Owner team">
+            
+            <div class="btn btn-primary" >
+                <a onclick="showStep('sa', 2)">Next</a></div>
+            </label>
+        </div>
+
+        <div id="sa-step-2" class="step-panel">
+            <label for="sa-permission">
+            <p style="font-size:0.85rem;">Select permission level</p>
+            </label>
+            <select id="sa-permission">
+                <option>Read Only</option>
+                <option>Read / Write</option>
+                <option>Administrator</option>
+            </select>
+            <div style="margin-top:1rem;">
+                <div class="btn btn-primary" >
+                    <a onclick="showStep('sa', 3)">Continue</a></div>
+            </div>
+        </div>
+
+        <div id="sa-step-3" class="step-panel">
+            <p style="font-size:0.85rem;">Review configuration before submission</p>
+            <div style="margin-bottom: 0.5rem;">
+                <strong>Name:</strong> <span id="sa-review-name"></span>
+            </div>
+            <div style="margin-bottom: 0.5rem;">
+                <strong>Owner:</strong> <span id="sa-review-owner"></span>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <strong>Permission:</strong> <span id="sa-review-permission"></span>
+            </div>
+            <div style="color:var(--error-red); font-size:0.8rem;">Configuration validation failed</div>
+            <div class="btn btn-primary" >
+                <a onclick="finish('Service Account')">
+                    Create Account
+                </a></div>
+        </div>
+    </div>
+</div>
+
+
+   
+    </div>
+</body>
+</html>
